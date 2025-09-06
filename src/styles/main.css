@@ -1,0 +1,330 @@
+/* Main Styles */
+:root {
+  --primary-bg: #0A1D37;
+  --sidebar-bg: #071426;
+  --card-bg: #12263F;
+  --primary-text: #FFFFFF;
+  --secondary-text: #B0B9C6;
+  --primary-btn: #1D4ED8;
+  --hover-btn: #2563EB;
+  --accent-color: #3B82F6;
+  --border-color: #1E293B;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+}
+
+/* Layout */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: var(--sidebar-bg);
+  width: 250px;
+  position: fixed;
+  height: 100vh;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar-collapsed {
+  width: 70px;
+}
+
+.sidebar-header {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-logo {
+  color: var(--primary-text);
+  font-weight: 700;
+  font-size: 1.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar-toggle {
+  background: transparent;
+  border: none;
+  color: var(--primary-text);
+  cursor: pointer;
+}
+
+.nav-item {
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  color: var(--secondary-text);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--primary-text);
+}
+
+.nav-item.active {
+  border-left: 3px solid var(--accent-color);
+  background-color: rgba(59, 130, 246, 0.1);
+  color: var(--primary-text);
+}
+
+.nav-icon {
+  margin-right: 15px;
+  font-size: 1.2rem;
+}
+
+.nav-text {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  margin-left: 250px;
+  transition: all 0.3s ease;
+  padding: 20px;
+}
+
+.main-content-expanded {
+  margin-left: 70px;
+}
+
+/* Navbar */
+.top-navbar {
+  background-color: var(--card-bg);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  color: #B0B9C6;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+}
+
+.profile-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-left: 15px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  width: 78vw;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary-btn);
+  border-color: var(--primary-btn);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--hover-btn);
+  border-color: var(--hover-btn);
+}
+
+/* Tables */
+.table {
+  color: var(--primary-text);
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--border-color);
+  color: var(--secondary-text);
+  font-weight: 600;
+}
+
+.table tbody td {
+  border-top: 1px solid var(--border-color);
+  padding: 12px 8px;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--primary-text);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--primary-text);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+}
+
+/* Modal */
+.modal-content {
+  background-color: var(--card-bg);
+  color: var(--primary-text);
+  border: 1px solid var(--border-color);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-footer {
+  border-top: 1px solid var(--border-color);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 15px;
+  color: var(--secondary-text);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: 20px;
+}
+
+/* Mobile toggle basic state - hidden by default */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background-color: var(--sidebar-bg);
+  color: var(--primary-text);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  /* Other mobile styles remain the same */
+
+  /* Fix sidebar visibility on mobile */
+  .sidebar {
+    transform: translateX(-100%);
+    width: 250px;
+    position: fixed;
+    z-index: 1200;
+    transition: transform 0.3s ease;
+  }
+
+  /* When sidebar is open, show it */
+  .sidebar-open {
+    transform: translateX(0) !important;
+  }
+
+  /* Always show mobile toggle button */
+  .mobile-toggle {
+    display: flex !important;
+    z-index: 1300;
+  }
+
+  /* Only push content when sidebar is visible on larger screens */
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    transition: margin-left 0.3s ease;
+  }
+
+  .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  /* Fix card width to prevent overflow */
+  .card {
+    width: 100% !important;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Adjust content container */
+  .container-fluid {
+    padding-left: 10px;
+    padding-right: 10px;
+    overflow-x: hidden;
+  }
+
+  /* Make sure rows don't overflow */
+  .row {
+    margin-left: -5px;
+    margin-right: -5px;
+    flex-wrap: wrap;
+  }
+
+  /* Adjust column padding */
+  .col,
+  [class*="col-"] {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sidebar-collapsed {
+    width: 70px;
+  }
+
+  .main-content-expanded {
+    margin-left: 70px;
+  }
+}

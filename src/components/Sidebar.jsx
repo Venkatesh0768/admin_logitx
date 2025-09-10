@@ -9,7 +9,7 @@ import {
 const Sidebar = ({ isOpen, toggleSidebar }) => {
   // Navigation menu items
   const menuItems = [
-    { path: '/', name: 'Dashboard', icon: <FaHome /> },
+    { path: '/dashboard', name: 'Dashboard', icon: <FaHome /> },
     { path: '/drivers', name: 'Drivers', icon: <FaUserTie /> },
     { path: '/orders', name: 'Orders', icon: <FaShoppingCart /> },
     { path: '/vehicles', name: 'Vehicles', icon: <FaCar /> },

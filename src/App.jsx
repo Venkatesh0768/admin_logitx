@@ -12,6 +12,12 @@ import PrivateRoute from './components/PrivateRoute';
 import './styles/main.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
+// Root redirect component
+const RootRedirect = () => {
+  const isAuthenticated = localStorage.getItem('auth') === 'true';
+  return isAuthenticated ? <Navigate to="/dashboard" replace /> : <Navigate to="/login" replace />;
+};
+
 function App() {
   // State to track if sidebar is open or closed
   const [isOpen, setIsOpen] = useState(true);
@@ -28,11 +34,7 @@ function App() {
         <Route path="/login" element={<Login />} />
 
         {/* Redirect from root to dashboard if authenticated, otherwise to login */}
-        <Route path="/" element={
-          localStorage.getItem('auth') === 'true' ?
-            <Navigate to="/dashboard" /> :
-            <Navigate to="/login" />
-        } />
+        <Route path="/" element={<RootRedirect />} />
 
         {/* Protected routes */}
         <Route path="/dashboard" element={
